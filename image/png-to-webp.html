@@ -55,7 +55,7 @@
   <div class="breadcrumb"><a href="/">Home</a><span>›</span><a href="/image/">Image Tools</a><span>›</span><span>Free PNG to WebP Converter</span></div>
   <div class="tool-page-header"><h1>Free PNG to WebP Converter</h1><p>Convert PNG images to WebP — dramatically smaller files, supports transparency. No upload required.</p></div>
 
-  <p class="tool-intro" style="color:var(--muted);font-size:0.92rem;line-height:1.75;max-width:700px;margin:0 auto 1.25rem;text-align:center;">PNG to WebP conversion can dramatically reduce file size — lossless WebP is typically 26% smaller than PNG, while lossy WebP reduces PNG sizes by 60-80% for photographic content. WebP also supports transparency (alpha channel), making it a direct PNG replacement for web use. Conversion runs locally in your browser using the Canvas API.</p>
+  <p class="tool-intro" style="color:var(--muted);font-size:0.92rem;line-height:1.75;max-width:700px;margin:0 auto 1.25rem;text-align:center;">This converter encodes at 92% quality, which is lossy — it is not a lossless PNG replacement. That is usually the right trade: in <a href="/guides/what-compression-actually-saves.html">our own measurements</a> a flat interface graphic went from a 61 KB PNG to 24 KB as WebP at 80% quality. For a photograph wrongly saved as PNG the saving is far larger still. WebP also supports transparency (alpha channel), making it a direct PNG replacement for web use. Conversion runs locally in your browser using the Canvas API.</p>
   
   <div class="tool-box">
     <div class="dropzone" id="drop-zone">
@@ -103,7 +103,7 @@
   </div>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.25rem;">
-    <p style="color:var(--muted);font-size:0.88rem;line-height:1.7;margin-bottom:0;">WebP supports transparency exactly as PNG does, which is what makes it a drop-in replacement rather than a compromise. Unlike converting to JPG, which fills transparent areas with white, the PNG to WebP conversion preserves transparency fully. Your transparent PNG logos, icons and graphics will remain transparent in the WebP output while being significantly smaller in file size.</p>
+    <p style="color:var(--muted);font-size:0.88rem;line-height:1.7;margin-bottom:0;">WebP supports transparency exactly as PNG does, so cut-outs survive. What does not survive is every pixel: at 92% quality fine text picks up a faint halo. Keep the PNG when exactness matters — a screenshot in documentation, or a logo a client will inspect. Unlike converting to JPG, which fills transparent areas with white, the PNG to WebP conversion preserves transparency fully. Your transparent PNG logos, icons and graphics will remain transparent in the WebP output while being significantly smaller in file size.</p>
   </div>
   <div class="related-tools"><h2>Related Tools</h2><div class="related-grid"><a class="related-card" href="/image/jpg-to-webp.html"><span class="icon">🔄</span><div class="info"><h3>JPG to WebP</h3><p>Convert JPG to WebP</p></div></a>
       <a class="related-card" href="/image/compress.html"><span class="icon">📦</span><div class="info"><h3>Compress Image</h3><p>Reduce size further</p></div></a>

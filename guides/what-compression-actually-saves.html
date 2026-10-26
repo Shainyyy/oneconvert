@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>What File Compression Actually Saves – Measured | OneConvert</title>
+  <meta name="description" content="We ran our own PDF and image tools against real files and published every byte count: what compression saves, where it saves nothing, and what to do instead."/>
+  <link rel="canonical" href="https://oneconvert.net/guides/what-compression-actually-saves.html"/>
+  <meta property="og:title" content="What File Compression Actually Saves – Measured | OneConvert"/>
+  <meta property="og:description" content="We ran our own PDF and image tools against real files and published every byte count: what compression saves, where it saves nothing, and what to do instead."/>
+  <meta property="og:url" content="https://oneconvert.net/guides/what-compression-actually-saves.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:image" content="https://oneconvert.net/og-image.png"/>
+  <meta property="og:site_name" content="OneConvert"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="What File Compression Actually Saves – Measured | OneConvert"/>
+  <meta name="twitter:description" content="We ran our own PDF and image tools against real files and published every byte count: what compression saves, where it saves nothing, and what to do instead."/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="theme-color" content="#07090f"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-04J9SE5NK0"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','wait_for_update':500});</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-04J9SE5NK0');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2108686124406108" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What File Compression Actually Saves – Measured","description":"We ran our own PDF and image tools against real files and published every byte count: what compression saves, where it saves nothing, and what to do instead.","datePublished":"2026-10-26","dateModified":"2026-10-26","author":{"@type":"Organization","name":"OneConvert","url":"https://oneconvert.net/"},"publisher":{"@type":"Organization","name":"OneConvert","logo":{"@type":"ImageObject","url":"https://oneconvert.net/og-image.png"}},"mainEntityOfPage":"https://oneconvert.net/guides/what-compression-actually-saves.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oneconvert.net/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oneconvert.net/guides/"},{"@type":"ListItem","position":3,"name":"What Compression Actually Saves","item":"https://oneconvert.net/guides/what-compression-actually-saves.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why did compressing my scanned PDF save nothing?","acceptedAnswer":{"@type":"Answer","text":"Because a scan is a stack of photographs and the compressor does not touch image data — it removes metadata and repacks the file structure, which in a scan is almost nothing. Our three-page test scan went from 4,964,053 to 4,964,009 bytes, a saving of 44 bytes. Rebuilding the pages as images at 144 dpi cut the same file by 89.6%."}},{"@type":"Question","name":"Is WebP always smaller than JPEG?","acceptedAnswer":{"@type":"Answer","text":"No. Above roughly 85% quality it can be larger. On our Photo B at 95% quality, WebP came out 34.8% larger than JPEG. Below about 80% WebP wins clearly, by 23 to 36% on our photographs."}},{"@type":"Question","name":"Why did my file get bigger when I compressed it?","acceptedAnswer":{"@type":"Answer","text":"You almost certainly re-saved an already-compressed JPEG at a high quality setting. Quality is not a target size: a 95% setting spends whatever bytes are needed, including on the artefacts the previous encoder left behind. Our 589 KB test photo came back at 1.04 MB."}},{"@type":"Question","name":"Should I convert photos to PNG to avoid quality loss?","acceptedAnswer":{"@type":"Answer","text":"No. PNG stores a photograph losslessly but enormously — nine times the original JPEG for one of our test images and twenty-two times for the other. It also cannot undo the compression already applied, so you pay for perfect storage of an imperfect image."}},{"@type":"Question","name":"Does removing EXIF data make a photo smaller?","acceptedAnswer":{"@type":"Answer","text":"Barely. All metadata in our 2.08 MB test photo totalled 3,942 bytes, or 0.18% of the file. Strip it for privacy, since EXIF can hold GPS coordinates and camera serial numbers, but not for size."}},{"@type":"Question","name":"What is the single most effective thing I can do?","acceptedAnswer":{"@type":"Answer","text":"Resize before you compress. Dropping quality from 95% to 75% saved 38% on our test photo; resizing it from 5737 to 1600 pixels wide at 80% quality saved 89.8%, with no visible difference at the size it is displayed."}},{"@type":"Question","name":"Can I reproduce these numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes, and that is the point. Both photographs are public domain and linked above, the PDFs are described well enough to rebuild, and every tool used is on this site. Chrome 141 on Windows 11, 26 October 2026."}}]}</script>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/">One<span class="accent">Convert</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="/pdf/">PDF</a>
+    <a href="/image/">Image</a>
+    <a href="/qr/">QR Code</a>
+    <a href="/units/">Units</a>
+    <a href="/text/">Text</a>
+    <a href="/colors/">Colors</a>
+    <a href="/calc/">Calculators</a>
+  </div>
+  <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">&#127769;</button>
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleNav()" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+<div class="tool-page" style="max-width:820px;">
+  <div class="breadcrumb"><a href="/">Home</a><span>&rsaquo;</span><a href="/guides/">Guides</a><span>&rsaquo;</span><span>What compression actually saves</span></div>
+  <div class="tool-page-header">
+    <h1>What file compression actually saves</h1>
+    <p>We ran our own tools against real files and wrote down every byte. Including the test where compression saved 44 bytes out of 4.73 megabytes.</p>
+  </div>
+
+  <p style="color:var(--muted);font-size:0.82rem;text-align:center;margin:-0.5rem auto 1.75rem;">Measured 26 October 2026 &middot; Chrome 141, Windows 11 &middot; test files linked below</p>
+
+  <div class="info-section">
+    <h2>Why this page exists</h2>
+    <p>Every file converter on the internet quotes percentages. Compress your PDF by up to 90%. WebP is 30% smaller than JPEG. The numbers are rarely wrong exactly, but they are averages taken from somewhere else, and they say nothing about the file in front of you.</p>
+    <p>So we measured our own tools instead. Two photographs and three PDF documents went through the converters on this site, and every byte count below is what came out. The method is written down, the test files are named and freely downloadable, and the results include the cases where our own tools save nothing at all.</p>
+    <p>The short version: <strong style="color:var(--accent2);">compressing a scanned PDF saved 44 bytes out of 4.73 MB</strong>, <strong style="color:var(--accent2);">a JPEG re-saved at 95%% quality came out 80%% larger than the original</strong>, and the setting that matters most on this page is not the one labelled &ldquo;quality&rdquo;.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>How this was measured</h2>
+    <p>Run on 26 October 2026, in Chrome 141 on Windows 11, using the tools on this site exactly as a visitor would. No separate library, no server, no post-processing. Every figure is a single run; file sizes from these encoders are deterministic, so repeating a run reproduces the byte count.</p>
+    <p>The photographs are public domain works of United States federal agencies, so you can download the originals and repeat every measurement yourself:</p>
+    <ul style="color:var(--muted);line-height:1.9;margin:0.5rem 0 0.75rem 1.1rem;">
+      <li><strong style="color:var(--text);">Photo A</strong> &mdash; Rocky Mountain National Park, 5 737×2 815 pixels, 2.08 MB as downloaded. Winter landscape: snow, bare rock, distant forest, a lot of fine high-contrast detail. Shot on a Canon EOS 5D Mark III. <a href="https://commons.wikimedia.org/wiki/File:Rocky_mountain_national_park.jpg" target="_blank" rel="noopener">National Park Service, via Wikimedia Commons</a>.</li>
+      <li><strong style="color:var(--text);">Photo B</strong> &mdash; Yosemite landforms, 3 609×2 400 pixels, 589 KB as downloaded. Rock faces and sky, with large smooth areas. <a href="https://commons.wikimedia.org/wiki/File:Yosemite_national_park_landforms.jpg" target="_blank" rel="noopener">Lewis Steve, U.S. Fish and Wildlife Service, via Wikimedia Commons</a>.</li>
+      <li><strong style="color:var(--text);">The graphic</strong> &mdash; a 1200×800 interface mock-up drawn in the browser: flat fills, hard edges and sharp text. The drawing code is in this page, so it is reproducible exactly.</li>
+      <li><strong style="color:var(--text);">The PDFs</strong> &mdash; a three-page report printed from plain HTML with system fonts; the same three pages printed from a page of this site, which embeds web fonts; and a three-page &ldquo;scan&rdquo; built by placing the two photographs on full pages with no text layer.</li>
+    </ul>
+    <p>One caveat worth stating plainly: these are five files, not a corpus. They were chosen to span the range people actually hand to a converter, but a different photograph will give different numbers. What generalises is the shape of the result, not the exact percentage.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>1. Compressing a PDF: 17%, 6.6%, or nothing</h2>
+    <p>Our <a href="/pdf/compress.html">PDF compressor</a> strips metadata and repacks the file's internal object structure. It does not touch image data, because re-encoding images is not something a browser can do to a PDF without rasterising the whole document. Here is what that means in bytes:</p>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Document</th><th>Before</th><th>After</th><th>Saved</th></tr></thead><tbody><tr><td>Three-page report, system fonts, no images</td><td>41 KB<br><span style="color:var(--muted);font-size:0.8rem;">42 171 B</span></td><td>34 KB<br><span style="color:var(--muted);font-size:0.8rem;">34 911 B</span></td><td><strong style="color:var(--accent2);">17.2%</strong></td></tr><tr><td>Three-page web page print, embedded web fonts</td><td>1.31 MB<br><span style="color:var(--muted);font-size:0.8rem;">1 375 804 B</span></td><td>1.23 MB<br><span style="color:var(--muted);font-size:0.8rem;">1 284 653 B</span></td><td><strong style="color:var(--accent2);">6.6%</strong></td></tr><tr><td>Three-page scan: full-page photographs, no text layer</td><td>4.73 MB<br><span style="color:var(--muted);font-size:0.8rem;">4 964 053 B</span></td><td>4.73 MB<br><span style="color:var(--muted);font-size:0.8rem;">4 964 009 B</span></td><td>0.0%</td></tr></tbody></table></div>
+
+    <p>The third row is the honest one. A scanned document is a stack of photographs in a PDF wrapper. There is no structural overhead worth removing, so the compressor returned a file <strong style="color:var(--accent2);">44 bytes smaller, or 0.0%</strong>. That is not a bug, and no browser-based compressor will do better &mdash; the weight is image data, and the tool is not allowed to touch it.</p>
+    <p>Running it a second time changes nothing either. The report that went from 41 KB to 34 KB on the first pass came out at exactly 34 911 bytes on the second: <strong style="color:var(--accent2);">0.0% saved</strong>.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>2. What actually shrinks a scan: 90% or more</h2>
+    <p>If compression cannot touch the images, the answer is to replace them. Three tools on this site chain together to do it: <a href="/pdf/pdf-to-images.html">PDF to Images</a> renders each page, the quality setting re-encodes it, and <a href="/pdf/images-to-pdf.html">Images to PDF</a> puts the pages back into a document. Same 4.73 MB scan, rebuilt at four settings:</p>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Render scale</th><th>JPEG quality</th><th>Result</th><th>Saved</th></tr></thead><tbody><tr><td>2.0× (about 144 dpi)</td><td>80%</td><td>506 KB <span style="color:var(--muted);font-size:0.8rem;">(518 604 B)</span></td><td><strong style="color:var(--accent2);">89.6%</strong></td></tr><tr><td>1.5× (about 108 dpi)</td><td>80%</td><td>306 KB <span style="color:var(--muted);font-size:0.8rem;">(313 340 B)</span></td><td><strong style="color:var(--accent2);">93.7%</strong></td></tr><tr><td>1.0× (72 dpi)</td><td>80%</td><td>150 KB <span style="color:var(--muted);font-size:0.8rem;">(153 110 B)</span></td><td><strong style="color:var(--accent2);">96.9%</strong></td></tr><tr><td>1.0× (72 dpi)</td><td>60%</td><td>102 KB <span style="color:var(--muted);font-size:0.8rem;">(104 129 B)</span></td><td><strong style="color:var(--accent2);">97.9%</strong></td></tr></tbody></table></div>
+  <p style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;">Original: 4.73 MB (4 964 053 bytes), three pages.</p>
+
+    <p>At <strong style="color:var(--accent2);">144 dpi</strong> the pages are still comfortably readable on screen and the file is <strong style="color:var(--accent2);">89.6%% smaller</strong> than the original. At 72 dpi it is <strong style="color:var(--accent2);">96.9%%</strong> smaller and fine for a document nobody will print. This is the step that compression gets credit for and cannot actually perform.</p>
+    <p>What you give up is the obvious thing: the pages become pictures. They were already pictures in a scan, so for that case the loss is resolution only. Do not do this to a PDF whose text you can select &mdash; you would be converting working text into an image of text, which is worse in every way, including for anyone using a screen reader.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>3. JPEG against WebP on photographs, and where WebP loses</h2>
+    <p>&ldquo;WebP is 25 to 35% smaller than JPEG&rdquo; is the standard claim, and this site repeated it. Measured on two photographs at matching quality settings, it holds at ordinary web quality and <strong style="color:var(--accent2);">reverses above it</strong>:</p>
+    <h3 style="font-family:Syne,sans-serif;font-size:1rem;font-weight:700;margin:1.25rem 0 0.5rem;">Photo A &mdash; 5 737×2 815, fine detail throughout</h3>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Quality</th><th>JPEG</th><th>WebP</th><th>Difference</th></tr></thead><tbody><tr><td>95%</td><td>2.37 MB</td><td>2.59 MB</td><td>WebP 9.2% larger</td></tr><tr><td>90%</td><td>1.92 MB</td><td>1.95 MB</td><td>WebP 1.9% larger</td></tr><tr><td>85%</td><td>1.71 MB</td><td>1.53 MB</td><td>WebP 10.6% smaller</td></tr><tr><td>80%</td><td>1.57 MB</td><td>1.21 MB</td><td>WebP 22.9% smaller</td></tr><tr><td>75%</td><td>1.48 MB</td><td>1008 KB</td><td>WebP 33.3% smaller</td></tr><tr><td>60%</td><td>1.25 MB</td><td>817 KB</td><td>WebP 36.1% smaller</td></tr></tbody></table></div>
+
+    <h3 style="font-family:Syne,sans-serif;font-size:1rem;font-weight:700;margin:1.25rem 0 0.5rem;">Photo B &mdash; 3 609×2 400, large smooth areas</h3>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Quality</th><th>JPEG</th><th>WebP</th><th>Difference</th></tr></thead><tbody><tr><td>95%</td><td>1.04 MB</td><td>1.40 MB</td><td>WebP 34.8% larger</td></tr><tr><td>90%</td><td>834 KB</td><td>1.02 MB</td><td>WebP 24.8% larger</td></tr><tr><td>85%</td><td>764 KB</td><td>824 KB</td><td>WebP 7.9% larger</td></tr><tr><td>80%</td><td>705 KB</td><td>675 KB</td><td>WebP 4.3% smaller</td></tr><tr><td>75%</td><td>678 KB</td><td>567 KB</td><td>WebP 16.4% smaller</td></tr><tr><td>60%</td><td>627 KB</td><td>471 KB</td><td>WebP 25.0% smaller</td></tr></tbody></table></div>
+
+    <p>The crossover sits at a different place for each image: around 87% quality for Photo A, around 81% for Photo B. Above it, WebP's encoder spends more bytes than JPEG's to hold the same detail &mdash; on Photo B at 95% quality, <strong style="color:var(--accent2);">WebP came out 34.8%% larger</strong>. Below it, WebP pulls away and keeps widening the gap.</p>
+    <p>The practical reading: if you export at 90% or higher out of habit, switching to WebP may make your files bigger. WebP's advantage is real at the settings people should actually use for the web, which is 75 to 85%.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>4. Re-saving a JPEG at high quality makes it bigger</h2>
+    <p>This one catches people out constantly. Photo B arrives as a 589 KB JPEG. Put it through a converter at 95% quality &mdash; a setting that sounds safe &mdash; and you get 1.04 MB back: <strong style="color:var(--accent2);">80.3%% larger</strong> than the file you were trying to shrink.</p>
+    <p>The reason is that quality settings are not a target size. A JPEG encoder at 95% spends whatever bytes it needs to preserve detail at that level, including the compression artefacts already baked into the source by the previous encoder. It faithfully preserves the damage, and charges you for it.</p>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Source</th><th>Original</th><th>Re-saved at 95%</th><th>Re-saved at 90%</th></tr></thead><tbody><tr><td>Photo B</td><td>589 KB</td><td>1.04 MB <span style="color:#f87171;">(+80.3%)</span></td><td>834 KB <span style="color:#f87171;">(+41.5%)</span></td></tr><tr><td>Photo A</td><td>2.08 MB</td><td>2.37 MB <span style="color:#f87171;">(+14.1%)</span></td><td>1.92 MB <span style="color:var(--success);">(−7.7%)</span></td></tr></tbody></table></div>
+
+    <p>Photo A, which starts from a much higher-quality original, grows by a smaller 14.1% at the same setting. The rule holds in both cases: <strong style="color:var(--accent2);">re-encoding never recovers quality and often costs size</strong>.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>5. PNG for a photograph: nine to twenty-two times larger</h2>
+    <p>PNG is lossless, which sounds like the safe choice and is the wrong one for a photograph. Lossless compression works by finding repetition, and a photograph of snow and rock has almost none to find:</p>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Source</th><th>Original JPEG</th><th>As PNG</th><th>As lossless WebP</th></tr></thead><tbody><tr><td>Photo A</td><td>2.08 MB</td><td>20.29 MB <span style="color:#f87171;">(9.8×)</span></td><td>10.69 MB (5.1×)</td></tr><tr><td>Photo B</td><td>589 KB</td><td>12.54 MB <span style="color:#f87171;">(21.8×)</span></td><td>6.81 MB (11.8×)</td></tr></tbody></table></div>
+
+    <p>Lossless WebP does roughly half the damage &mdash; <strong style="color:var(--accent2);">47.3%%</strong> smaller than PNG for Photo A and <strong style="color:var(--accent2);">45.7%%</strong> for Photo B &mdash; but half of a very bad number is still a bad number. A 589 KB photograph has no business being a 12.54 MB file on a web page.</p>
+    <p>Worth being precise about one thing: these PNGs are not &ldquo;higher quality&rdquo; than the original JPEG. They preserve the JPEG's already-compressed pixels exactly, artefacts included. You are paying twenty times the bytes to store a lossy image perfectly.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>6. Flat graphics: the one case where JPEG is embarrassing</h2>
+    <p>Reverse the image and the ranking reverses with it. A 1200×800 interface mock-up &mdash; flat fills, hard edges, sharp text &mdash; is exactly what lossless compression is good at:</p>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Format</th><th>Size</th><th>Against PNG</th></tr></thead><tbody><tr><td>PNG, lossless</td><td>61 KB</td><td>—</td></tr><tr><td>WebP, lossless</td><td>65 KB</td><td>7.8% larger</td></tr><tr><td>JPEG 95%</td><td>72 KB</td><td>19.5% larger</td></tr><tr><td>WebP 95%</td><td>40 KB</td><td>33.7% smaller</td></tr><tr><td>JPEG 90%</td><td>59 KB</td><td>2.2% smaller</td></tr><tr><td>WebP 90%</td><td>31 KB</td><td>48.2% smaller</td></tr><tr><td>JPEG 80%</td><td>48 KB</td><td>21.5% smaller</td></tr><tr><td>WebP 80%</td><td>24 KB</td><td>59.9% smaller</td></tr></tbody></table></div>
+  <p style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;">Same source image, 1200×800, drawn in the browser.</p>
+
+    <p>Two results stand out. <strong style="color:var(--accent2);">JPEG at 95%% is 19.5%% larger than the lossless PNG</strong>, and it is lossy while the PNG is not: you pay more bytes for a worse image. And lossless WebP, which beat PNG comfortably on photographs, comes out <strong style="color:var(--accent2);">7.8%% larger</strong> here.</p>
+    <p>The winner on size is lossy WebP, at well under half the PNG. Whether that is acceptable depends on the content: at 80% quality the flat fills survive cleanly, but fine text picks up a faint halo that is visible if you look for it. For a screenshot going into documentation, PNG remains the honest default; for a decorative graphic on a web page, WebP at 80% is a large saving for a loss nobody will notice.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>7. The setting that matters is width, not quality</h2>
+    <p>Dropping JPEG quality from 95% to 75% saved 38% on Photo A. Leaving quality alone and halving the width saves far more, because bytes scale with the number of pixels and a photograph straight from a camera has several times more than any web page needs:</p>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Dimensions</th><th>JPEG 80%</th><th>WebP 80%</th><th>Saved vs original</th></tr></thead><tbody><tr><td>5 737×2 815 (original)</td><td>1.57 MB</td><td>1.21 MB</td><td>24.7%</td></tr><tr><td>2 560×1 256</td><td>504 KB</td><td>372 KB</td><td><strong style="color:var(--accent2);">76.3%</strong></td></tr><tr><td>1 920×942</td><td>305 KB</td><td>243 KB</td><td><strong style="color:var(--accent2);">85.7%</strong></td></tr><tr><td>1 600×785</td><td>218 KB</td><td>175 KB</td><td><strong style="color:var(--accent2);">89.8%</strong></td></tr><tr><td>1 200×589</td><td>128 KB</td><td>105 KB</td><td><strong style="color:var(--accent2);">94.0%</strong></td></tr><tr><td>800×393</td><td>60 KB</td><td>51 KB</td><td><strong style="color:var(--accent2);">97.2%</strong></td></tr></tbody></table></div>
+  <p style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;">Photo A, original 2.08 MB. &ldquo;Saved&rdquo; compares the JPEG column against the original file.</p>
+
+    <p>Photo A is 5737 pixels wide. A full-width image on a typical page is displayed at around 1200 CSS pixels, so 2400 covers even a high-density screen. Resizing to 1600 and encoding at 80% quality gives 218 KB &mdash; <strong style="color:var(--accent2);">89.8%% smaller</strong> than the original, with no visible loss at the size it will actually be shown.</p>
+    <p>If you take one habit from this page: <a href="/image/resize.html">resize first</a>, then compress. Quality sliders are a fine-tuning step after the dimensions are right.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>8. Stripping metadata saves almost nothing</h2>
+    <p>&ldquo;Remove EXIF data to shrink your photos&rdquo; is common advice. We counted the actual segments in Photo A:</p>
+  <div style="overflow-x:auto;"><table class="unit-table"><thead><tr><th>Segment</th><th>Bytes</th><th>Share of file</th></tr></thead><tbody><tr><td>EXIF and XMP</td><td>614 B</td><td>0.03%</td></tr><tr><td>Photoshop block</td><td>154 B</td><td>0.01%</td></tr><tr><td>ICC colour profile</td><td>3 160 B</td><td>0.14%</td></tr><tr><td>Adobe APP14</td><td>14 B</td><td>0.00%</td></tr><tr><td><strong>Total</strong></td><td><strong>3 942 B</strong></td><td><strong>0.18%</strong></td></tr></tbody></table></div>
+
+    <p><strong style="color:var(--accent2);">All the metadata together is 0.18%% of the file</strong>. Stripping all of it would take a 2.08 MB file down to 2.07 MB. Metadata is worth removing for privacy &mdash; EXIF can carry GPS coordinates, the camera's serial number and the exact time of the shot &mdash; but it is not a size optimisation, and any tool claiming otherwise is selling you a rounding error.</p>
+    <p>Our image tools drop it as a side effect: the image is decoded to a canvas and re-encoded, and a canvas holds pixels only. After that round trip Photo A carried 488 bytes of metadata instead of 3 942 bytes. If you need the EXIF preserved, these are the wrong tools.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>What these measurements changed on this site</h2>
+    <p>Two claims on our own pages did not survive the test, and both have been corrected.</p>
+    <p>The PNG to WebP page said lossless WebP is &ldquo;typically 26%% smaller than PNG&rdquo;. That figure comes from Google's own documentation and it held for our photographs, but the tool on that page encodes at 92%% quality, which is lossy &mdash; so the sentence was describing a mode the tool does not use. And on the flat graphic, lossless WebP was larger than PNG, not smaller.</p>
+    <p>The PDF compressor's description implied a reduction that scanned documents will never see. The page now states the measured figures, including the 0.0%% case, and points at the rebuild route instead.</p>
+    <p>If you find a number on this site you cannot reproduce, the contact address is on the <a href="/about.html">about page</a> and corrections are welcome.</p>
+  </div>
+
+  <div class="related-tools">
+    <h2>The tools used in these tests</h2>
+    <div class="related-grid">
+      <a class="related-card" href="/pdf/compress.html"><span class="icon">&#128230;</span><div class="info"><h3>Compress PDF</h3><p>The 17%, 6.6% and 0.0% above</p></div></a>
+      <a class="related-card" href="/pdf/pdf-to-images.html"><span class="icon">&#128247;</span><div class="info"><h3>PDF to Images</h3><p>First step of the rebuild route</p></div></a>
+      <a class="related-card" href="/image/resize.html"><span class="icon">&#8596;</span><div class="info"><h3>Resize Image</h3><p>The setting that saved 89.8%</p></div></a>
+      <a class="related-card" href="/image/compress.html"><span class="icon">&#128476;</span><div class="info"><h3>Compress Image</h3><p>Quality with a live preview</p></div></a>
+      <a class="related-card" href="/image/jpg-to-webp.html"><span class="icon">&#128260;</span><div class="info"><h3>JPG to WebP</h3><p>Worth it below 85% quality</p></div></a>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item"><button class="faq-q">Why did compressing my scanned PDF save nothing?<span class="arrow">&#9660;</span></button><div class="faq-a">Because a scan is a stack of photographs and the compressor does not touch image data — it removes metadata and repacks the file structure, which in a scan is almost nothing. Our three-page test scan went from 4,964,053 to 4,964,009 bytes, a saving of 44 bytes. Rebuilding the pages as images at 144 dpi cut the same file by 89.6%.</div></div>
+    <div class="faq-item"><button class="faq-q">Is WebP always smaller than JPEG?<span class="arrow">&#9660;</span></button><div class="faq-a">No. Above roughly 85% quality it can be larger. On our Photo B at 95% quality, WebP came out 34.8% larger than JPEG. Below about 80% WebP wins clearly, by 23 to 36% on our photographs.</div></div>
+    <div class="faq-item"><button class="faq-q">Why did my file get bigger when I compressed it?<span class="arrow">&#9660;</span></button><div class="faq-a">You almost certainly re-saved an already-compressed JPEG at a high quality setting. Quality is not a target size: a 95% setting spends whatever bytes are needed, including on the artefacts the previous encoder left behind. Our 589 KB test photo came back at 1.04 MB.</div></div>
+    <div class="faq-item"><button class="faq-q">Should I convert photos to PNG to avoid quality loss?<span class="arrow">&#9660;</span></button><div class="faq-a">No. PNG stores a photograph losslessly but enormously — nine times the original JPEG for one of our test images and twenty-two times for the other. It also cannot undo the compression already applied, so you pay for perfect storage of an imperfect image.</div></div>
+    <div class="faq-item"><button class="faq-q">Does removing EXIF data make a photo smaller?<span class="arrow">&#9660;</span></button><div class="faq-a">Barely. All metadata in our 2.08 MB test photo totalled 3,942 bytes, or 0.18% of the file. Strip it for privacy, since EXIF can hold GPS coordinates and camera serial numbers, but not for size.</div></div>
+    <div class="faq-item"><button class="faq-q">What is the single most effective thing I can do?<span class="arrow">&#9660;</span></button><div class="faq-a">Resize before you compress. Dropping quality from 95% to 75% saved 38% on our test photo; resizing it from 5737 to 1600 pixels wide at 80% quality saved 89.8%, with no visible difference at the size it is displayed.</div></div>
+    <div class="faq-item"><button class="faq-q">Can I reproduce these numbers?<span class="arrow">&#9660;</span></button><div class="faq-a">Yes, and that is the point. Both photographs are public domain and linked above, the PDFs are described well enough to rebuild, and every tool used is on this site. Chrome 141 on Windows 11, 26 October 2026.</div></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <p>&copy; 2026 OneConvert. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="/">Home</a><a href="/guides/">Guides</a><a href="/pdf/">PDF Tools</a><a href="/image/">Image Tools</a><a href="/qr/">QR Code</a><a href="/units/">Units</a><a href="/text/">Text</a><a href="/calc/">Calculators</a><a href="/colors/">Colors</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+    <a href="https://github.com/Shainyyy/oneconvert" target="_blank" rel="noopener">GitHub &#8599;</a>
+  </div>
+</footer>
+
+<script>
+function toggleTheme(){const h=document.documentElement,b=document.getElementById('theme-toggle');if(h.getAttribute('data-theme')==='light'){h.removeAttribute('data-theme');localStorage.setItem('oc-theme','dark');if(b)b.textContent='\u{1F319}';}else{h.setAttribute('data-theme','light');localStorage.setItem('oc-theme','light');if(b)b.textContent='\u2600\uFE0F';}}
+function toggleNav(){const l=document.getElementById('nav-links'),b=document.getElementById('nav-hamburger');if(!l||!b)return;const o=l.classList.contains('open');l.classList.toggle('open');b.classList.toggle('open');b.setAttribute('aria-expanded',String(!o));}
+(function(){if(localStorage.getItem('oc-theme')==='light')document.documentElement.setAttribute('data-theme','light');})();
+document.addEventListener('DOMContentLoaded',()=>{const tb=document.getElementById('theme-toggle');if(tb&&localStorage.getItem('oc-theme')==='light')tb.textContent='\u2600\uFE0F';document.querySelectorAll('#nav-links a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('nav-links')?.classList.remove('open');document.getElementById('nav-hamburger')?.classList.remove('open');}));});
+</script>
+<script src="/js/consent.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.faq-q').forEach(btn=>{btn.addEventListener('click',()=>{const a=btn.nextElementSibling;const open=btn.classList.contains('open');document.querySelectorAll('.faq-q').forEach(b=>{b.classList.remove('open');if(b.nextElementSibling)b.nextElementSibling.classList.remove('open');});if(!open){btn.classList.add('open');a.classList.add('open');}});});});
+</script>
+</body>
+</html>
